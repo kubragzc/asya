@@ -1,0 +1,34 @@
+import discord
+from discord.ext import commands
+import random
+
+bot = commands.Bot(command_prefix='!', intents=discord.Intents.default())
+
+@bot.command()
+async def ipucu(ctx):
+    liste = [
+        "Plastik poşet yerine bez çanta kullan.",
+        "Kullanmadığın ışıkları mutlaka söndür.",
+        "Suyu akıtırken iki kez düşün!"
+    ]
+    await ctx.send(f"🌱 **Günün Tavsiyesi:** {random.choice(liste)}")
+
+@bot.command()
+async def cop(ctx, madde: str):
+    rehber = {
+        "pil": "🔋 Atık pil kutusuna!",
+        "kağıt": "♻️ Mavi geri dönüşüm kutusuna!",
+        "plastik": "♻️ Sarı/Mavi geri dönüşüm kutusuna!",
+        "ekmek": "🐦 Çöpe atma, ıslatıp kuşlara ver veya bayat ekmek tariflerini dene!"
+    }
+    yanit = rehber.get(madde.lower(), "Bunu nereye atacağını tam bilmiyorum ama sakın doğaya bırakma!")
+    await ctx.send(f"🚮 **Sonuç:** {yanit}")
+
+@bot.command()
+async def gorev(ctx):
+    gorevler = [
+        "Bugün dışarıda gördüğün 3 çöpü kutuya at.",
+        "Bugün hiç plastik şişe satın alma.",
+        "Dijital kirliliği azalt: Gereksiz 10 e-postanı sil."
+    ]
+    await ctx.send(f"✅ **Bugünkü Yeşil Görevin:** {random.choice(gorevler)}")
